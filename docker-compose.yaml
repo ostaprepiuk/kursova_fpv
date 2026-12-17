@@ -1,0 +1,28 @@
+name: fpv-kursova
+
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fpv-kursova:latest
+    platform: linux/amd64
+    init: true
+    environment:
+      SPAWN_X: "7.0"
+      SPAWN_Y: "-1.85"
+      RUN_TIMEOUT: "1500"
+    volumes:
+      - ./:/workspace/kursova
+      - kurs_build:/workspace/kursova/build
+      - kurs_install:/workspace/kursova/install
+      - kurs_log:/workspace/kursova/log
+    ports:
+      - "127.0.0.1:6090:6080"
+    shm_size: "4gb"
+    command: ["bash", "scripts/demo.sh", "demo"]
+
+volumes:
+  kurs_build:
+  kurs_install:
+  kurs_log:

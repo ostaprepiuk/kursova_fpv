@@ -1,0 +1,19 @@
+digraph G {
+rankdir=TB; nodesep=0.35; ranksep=0.6;
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=14, fillcolor="#eef2f9", color="#4a6fa5"];
+edge [fontname="DejaVu Sans", fontsize=12, color="#555555", arrowsize=0.7];
+subgraph cluster_sim { label="Симуляція"; fontname="DejaVu Sans"; style=dashed; color="#999999";
+  gz [label="Gazebo Sim\n(світ, фізика, LiDAR)", fillcolor="#fff4e0", color="#b07a1a"];
+  ap [label="ArduPilot SITL\n(польотний контролер)", fillcolor="#fff4e0", color="#b07a1a"]; }
+subgraph cluster_ros { label="Програмна система (ROS 2)"; fontname="DejaVu Sans"; style=dashed; color="#999999";
+  slam [label="SLAM\n(карта)", fillcolor="#eaf5ea", color="#3a8a3a"];
+  pl [label="Planner\n(костмапа, A*, згладжування)"];
+  mm [label="Mission manager\n(маршрут, стани)"];
+  pf [label="Path follower\n(команди швидкості)"];
+  sm [label="Safety monitor\n(дані, перешкоди, тайм-аути)"];
+  lg [label="Logger\n(журнали, показники)"];
+  sc [label="Scenario\n(перешкоди)"]; }
+cfg [label="Конфігурація\nparams.yaml, сценарії", shape=note, fillcolor="#f5f5f5", color="#888888"];
+gz -> ap [dir=both]; gz -> slam; gz -> pl; slam -> pl; mm -> pl [label="ціль"]; pl -> mm [label="шлях"];
+mm -> pf; pf -> ap [label="швидкість"]; sm -> mm; ap -> mm [label="стан"]; mm -> lg; pl -> lg; sc -> gz; cfg -> mm; cfg -> pl; cfg -> sc;
+}

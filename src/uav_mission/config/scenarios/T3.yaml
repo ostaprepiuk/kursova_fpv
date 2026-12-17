@@ -1,0 +1,9 @@
+scenario_node:
+  ros__parameters:
+    obstacle_x: [0.0]
+    obstacle_y: [-2.95]
+    obstacle_size: [0.4]
+    obstacle_trigger: ["start"]
+metrics_node:
+  ros__parameters:
+    run_name: "T3_static_obstacle"

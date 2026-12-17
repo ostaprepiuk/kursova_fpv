@@ -1,0 +1,22 @@
+digraph S {
+  rankdir=TB; fontname="DejaVu Sans"; nodesep=0.4; ranksep=0.35;
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5"];
+  edge [fontname="DejaVu Sans", fontsize=8.5, color="#555555"];
+  WAIT_READY -> SET_GUIDED [label="сервіси, prearm,\nодометрія, LiDAR, карта"];
+  SET_GUIDED -> ARMING [label="режим GUIDED"];
+  ARMING -> TAKEOFF [label="arm OK\n(до 5 повторів)"];
+  TAKEOFF -> CLIMB [label="команда зльоту"];
+  CLIMB -> REQUEST_PATH [label="висота 1,5 м"];
+  REQUEST_PATH -> FOLLOW [label="шлях отримано"];
+  FOLLOW -> SETTLE [label="похибка ≤ 0,20 м"];
+  SETTLE -> REQUEST_PATH [label="наступна точка"];
+  SETTLE -> LANDING [label="остання точка"];
+  FOLLOW -> HOLD_REPLAN [label="шлях заблоковано /\nперешкода попереду"];
+  HOLD_REPLAN -> FOLLOW [label="новий шлях,\nдрон зупинився"];
+  LANDING -> DONE [label="disarm"];
+  FAILSAFE [fillcolor="#fde8e8", color="#b03030"];
+  DONE [fillcolor="#eaf6ea", color="#3a8a3a"];
+  {ARMING SET_GUIDED TAKEOFF CLIMB REQUEST_PATH FOLLOW HOLD_REPLAN LANDING} -> FAILSAFE [style=dashed, color="#b03030", label=""];
+  note [shape=note, fillcolor="#fdf6e3", color="#999999", fontsize=8.5, label="FAILSAFE: тайм-аут, відмова сервісу,\nвтрата даних, неочікуване disarm,\nнемає шляху → нульова швидкість + LAND"];
+  FAILSAFE -> note [style=invis];
+}

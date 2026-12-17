@@ -1,0 +1,10 @@
+scenario_node:
+  ros__parameters:
+    obstacle_x: [0.5]
+    obstacle_y: [-1.95]
+    obstacle_size: [0.4]
+    obstacle_trigger: ["waypoint:0"]
+    trigger_delay: 0.3
+metrics_node:
+  ros__parameters:
+    run_name: "T4_dynamic_obstacle"

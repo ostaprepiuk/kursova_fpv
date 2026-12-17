@@ -1,0 +1,27 @@
+digraph G {
+  rankdir=TB; fontname="DejaVu Sans"; nodesep=0.35; ranksep=0.6;
+  node [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5"];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#555555"];
+  subgraph cluster_sim { label="Симуляційне середовище (Docker)"; style="rounded,dashed"; color="#999999"; fontsize=11;
+    gz [label="Gazebo Sim\nсвіт maze, модель iris\n2D LiDAR", fillcolor="#fff4e0", color="#c08020"];
+    ap [label="ArduPilot SITL\nArduCopter\nGUIDED / LAND", fillcolor="#fff4e0", color="#c08020"];
+    dds [label="Micro-XRCE-DDS агент\nAP DDS інтерфейс", fillcolor="#fff4e0", color="#c08020"];
+    br [label="ros_gz_bridge\n/scan, /odometry, /tf, /clock", fillcolor="#fff4e0", color="#c08020"];
+  }
+  subgraph cluster_ros { label="ROS 2 Humble"; style="rounded,dashed"; color="#999999"; fontsize=11;
+    slam [label="slam_toolbox\nкарта /map", fillcolor="#eaf6ea", color="#3a8a3a"];
+    planner [label="planner_node\nкостмапа + A*\nзгладжування\nконтроль блокування"];
+    mission [label="mission_node\nmission manager\npath follower\nsafety monitor"];
+    scen [label="scenario_node\nперешкоди за сценарієм"];
+    metrics [label="metrics_node\nlogger, показники"];
+  }
+  cfg [label="params.yaml\nscenarios/*.yaml", shape=note, fillcolor="#f7f7f7", color="#888888"];
+  gz -> ap [label="FDM JSON"]; ap -> dds [dir=both]; gz -> br;
+  br -> slam [label="/scan, TF"]; slam -> planner [label="/map"];
+  br -> planner [label="/scan, /odometry"]; br -> mission [label="/odometry, /scan"];
+  dds -> mission [label="/ap/v1/status\nсервіси"]; mission -> dds [label="/ap/v1/cmd_vel\nmode, arm, takeoff"];
+  mission -> planner [label="/mission/goal"]; planner -> mission [label="/planner/plan"];
+  mission -> scen [label="/mission/events"]; scen -> gz [label="gz service\n/world/maze/create"];
+  mission -> metrics [label="/mission/events"]; scen -> metrics [label="/scenario/events"]; planner -> metrics [label="/planner/plan"];
+  cfg -> planner [style=dotted]; cfg -> mission [style=dotted]; cfg -> scen [style=dotted];
+}

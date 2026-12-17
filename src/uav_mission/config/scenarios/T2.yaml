@@ -1,0 +1,3 @@
+metrics_node:
+  ros__parameters:
+    run_name: "T2_no_obstacle"

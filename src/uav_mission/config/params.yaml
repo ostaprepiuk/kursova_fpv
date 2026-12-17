@@ -1,0 +1,58 @@
+planner_node:
+  ros__parameters:
+    use_sim_time: true
+    algorithm: "A"
+    weight: -1.0
+    safety_margin: 0.5
+    smoothing: "until_stable"
+    unknown_cost: 3.0
+    use_scan_layer: true
+    scan_memory: 3.0
+    scan_max_range: 4.0
+    max_tilt_deg: 8.0
+    check_period: 0.5
+    costmap_period: 2.0
+
+mission_node:
+  ros__parameters:
+    use_sim_time: true
+    route: [5.2, 0.2, 7.8, -0.1, 8.2, 0.8, 5.8, 1.4, 4.0, 0.5]
+    altitude: 1.5
+    tolerance: 0.20
+    settle_time: 1.0
+    max_speed: 0.5
+    min_speed: 0.08
+    approach_gain: 0.6
+    corner_radius: 0.35
+    corner_slowdown: 0.6
+    lookahead: 0.6
+    takeoff_timeout: 60.0
+    segment_timeout: 150.0
+    mission_timeout: 900.0
+    replan_timeout: 20.0
+    landing_timeout: 60.0
+    request_timeout: 10.0
+    arm_retries: 5
+    retry_delay: 2.0
+    data_timeout: 3.0
+    stop_distance: 0.45
+    critical_distance: 0.25
+    control_period: 0.1
+    start_delay: 3.0
+    max_tilt_deg: 8.0
+
+scenario_node:
+  ros__parameters:
+    use_sim_time: true
+    world: "maze"
+    obstacle_x: [0.0]
+    obstacle_y: [0.0]
+    obstacle_size: [0.0]
+    obstacle_trigger: ["none"]
+    trigger_delay: 1.0
+    min_clearance: 0.8
+
+metrics_node:
+  ros__parameters:
+    use_sim_time: true
+    trajectory_period: 0.2

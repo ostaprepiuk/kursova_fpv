@@ -1,0 +1,12 @@
+planner_node:
+  ros__parameters:
+    safety_margin: 0.4
+scenario_node:
+  ros__parameters:
+    obstacle_x: [0.0]
+    obstacle_y: [-2.95]
+    obstacle_size: [0.4]
+    obstacle_trigger: ["start"]
+metrics_node:
+  ros__parameters:
+    run_name: "T5_margin_0.4"

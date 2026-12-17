@@ -1,0 +1,21 @@
+digraph C {
+  rankdir=TB; fontname="DejaVu Sans"; nodesep=0.25; ranksep=0.45;
+  node [fontname="DejaVu Sans", fontsize=9.5, shape=record, style=filled, fillcolor="#f5f8fc", color="#4a6fa5"];
+  edge [fontname="DejaVu Sans", fontsize=8, arrowhead=vee, color="#555555"];
+  GridMap [label="{GridMap|world_to_cell()\lcell_to_world()\lexpanded_to()\l}"];
+  Costmap [label="{Costmap|inflate(margin)\lis_blocked()\lstep_cost()\lnearest_free()\l}"];
+  GridPlanner [label="{GridPlanner «інтерфейс»|plan(costmap, start, goal)\l}"];
+  BestFirst [label="{BestFirstPlanner|NeighborModel (4/8)\lheuristic, weight\l}"];
+  Registry [label="{registry|create_planner(A/B/C/D)\l}"];
+  PathBuilder [label="{PathBuilder|plan() → PathPlan\lsmooth(mode)\l}"];
+  ScanLayer [label="{ScanObstacleLayer|add_scan()\lpoints()\l}"];
+  Controller [label="{MissionController|автомат станів\lon_plan(), on_path_blocked()\l}"];
+  Follower [label="{PathFollower|command() → v\l}"];
+  Safety [label="{SafetyMonitor|stale()\levaluate()\l}"];
+  Tracker [label="{Route / WaypointTracker|resolve(x0 − Δ)\lreached(), confirm()\l}"];
+  IO [label="{MissionIO «інтерфейс»|send_velocity(), request_*()\lpublish_goal(), emit()\l}"];
+  Nodes [label="{ROS 2 вузли|planner_node, mission_node\lscenario_node, metrics_node\l}", fillcolor="#fff4e0", color="#c08020"];
+  Costmap -> GridMap; BestFirst -> GridPlanner [arrowhead=onormal, style=dashed]; Registry -> BestFirst;
+  PathBuilder -> Costmap; PathBuilder -> GridPlanner; Controller -> Follower; Controller -> Safety; Controller -> Tracker; Controller -> IO;
+  Nodes -> PathBuilder; Nodes -> ScanLayer; Nodes -> Controller; Nodes -> IO [label="RosMissionIO", arrowhead=onormal, style=dashed];
+}

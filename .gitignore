@@ -1,0 +1,15 @@
+build/
+install/
+log/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+*.docx
+*.pdf
+eeprom.bin
+*.parm
+*.tlog
+*.tlog.raw
+terrain/
